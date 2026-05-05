@@ -26,19 +26,18 @@ module control_logic(inst, jump, ALUControl, dmemMode,
     assign funct3 = inst[14:12];
     assign funct7 = inst[31:25];
 
-    initial begin
-        dmemMode    <= 3'b000;
-        dmemWE      <= 1'b0;
-        regWE       <= 1'b0;
-        rs1SEL      <= 1'b0;
-        rs2SEL      <= 1'b0;
-        regSEL      <= 2'b00;
-        pcSEL       <= 2'b00;
-        immSEL      <= 3'b000;
-        ALUControl  <= 4'b0000;
-    end
-
     always @(*) begin
+        // Default assignments to prevent latch inference
+        dmemMode    = 3'b000;
+        dmemWE      = 1'b0;
+        regWE       = 1'b0;
+        rs1SEL      = 1'b0;
+        rs2SEL      = 1'b0;
+        regSEL      = 2'b00;
+        pcSEL       = 2'b00;
+        immSEL      = 3'b000;
+        ALUControl  = 4'b0000;
+        
         case (opcode)
             7'b0110111:         // LUI
                 

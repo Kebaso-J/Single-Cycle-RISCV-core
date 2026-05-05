@@ -1,0 +1,25 @@
+# RTL audit documentation
+docs/rtl-audit.md
+
+# Simulation artifacts
+*.vcd
+*.out
+*.o
+
+# Build/synthesis artifacts
+*.gds
+*.lef
+*.def
+*.sdc
+*.lib
+
+# OpenLane run directories
+openlane/runs/
+openlane/reports/
+
+# IDE and OS files
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/settings.json
